@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+   
+    <input id="bar" type="text">
+    <button id="button" >Submit</button>
+    <script>
+        const btn=document.getElementById("btn")
+        btn.addEventListener("click",async ()=>{
+            const data=document.getElementById("bar").value
+            const response=await fetch("http://localhost:3000/shorten",{
+                method:POST,
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify(data) 
+            })
+        })
+    </script>
+</body>
+</html>
