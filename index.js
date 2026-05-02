@@ -3,19 +3,20 @@ const app=express()
 const mongoose=require("mongoose")
 const obj=require("./model")
 
-mongoose.connect("mongodb://localhost:27017/lab-practical/url_shortner")
+mongoose.connect("mongodb://localhost:27017/lab-practical")
 app.use(express.urlencoded({extended:true}))
+app.use(express.json())
 
 app.get("/",async(req,res)=>{
     res.json({Message:"This is home route"})
 })
-app.post("/shorten",(req,res)=>{
+app.post("/shorten",async (req,res)=>{
     
-    const original_url=req.body.url
-    const short_url=Math.random()
-    short_url=short_url.toString()
+    const longUrl=req.body.url
+    const shortId=Math.random().toString()
+
     const newUrl=new obj({
-        Url:original_url,shortURL:short_url
+        longUrl:longUrl,shortId:shortId
     })
     await newUrl.save()
 

@@ -12,12 +12,11 @@
     <script>
         const btn=document.getElementById("btn")
         btn.addEventListener("click",async ()=>{
-            const data=document.getElementById("bar").value
+            const url=document.getElementById("bar").value
             const response=await fetch("http://localhost:3000/shorten",{
-                method:POST,
                 method: 'POST',
                 headers: {'Content-Type': 'application/json'},
-                body: JSON.stringify(data) 
+                body: JSON.stringify(url) 
             })
         })
     </script>
